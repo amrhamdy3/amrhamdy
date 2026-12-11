@@ -1,0 +1,474 @@
+{
+  "captured_at": "2026-12-11T14:03:39.770Z",
+  "note": "real responses from an in-process run against the live sources, not fixtures",
+  "responses": {
+    "/health": {
+      "status": "ok",
+      "service": "egypt-data-api",
+      "version": "1.0.0",
+      "country": "EG",
+      "generated_at": "2026-12-11T14:03:39.793Z",
+      "endpoints": [
+        "/holidays?year=YYYY",
+        "/holidays?year=YYYY&date=YYYY-MM-DD",
+        "/rates",
+        "/fuel"
+      ],
+      "data": {
+        "holidays": {
+          "available_years": [
+            2026,
+            2027
+          ],
+          "confirmed_years": [
+            2026
+          ],
+          "source": "Presidency of Egypt (2026), estimated for later years"
+        },
+        "rates": {
+          "primary": "Central Bank of Egypt (official, scraped server-side)",
+          "fallback": "open.er-api.com (market, used only if CBE fails)",
+          "gold": "gold-api.com international spot (indicative)",
+          "cache_seconds": 1800
+        },
+        "fuel": {
+          "mode": "curated snapshot",
+          "effective_date": "2026-12-09"
+        }
+      }
+    },
+    "/holidays?year=2026": {
+      "country": "EG",
+      "year": 2026,
+      "confirmed": true,
+      "updated_at": "2026-12-11T12:00:00+02:00",
+      "source": {
+        "name": "رئاسة الجمهورية - العطلات الرسمية لعام ٢٠٢٦",
+        "name_en": "Presidency of Egypt - official holidays for 2026",
+        "url": "https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/",
+        "official": true,
+        "verified_at": "2026-12-11"
+      },
+      "count": 13,
+      "holidays": [
+        {
+          "date": "2026-01-07",
+          "name_ar": "عيد الميلاد المجيد",
+          "name_en": "Coptic Christmas",
+          "type": "religious",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-01-29",
+          "name_ar": "ثورة ٢٥ يناير وعيد الشرطة",
+          "name_en": "25 January Revolution and Police Day",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-03-19",
+          "name_ar": "عيد الفطر المبارك",
+          "name_en": "Eid al-Fitr",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "end_date": "2026-03-23",
+          "days": 5
+        },
+        {
+          "date": "2026-04-13",
+          "name_ar": "عيد شم النسيم",
+          "name_en": "Sham El-Nessim",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-04-25",
+          "name_ar": "عيد تحرير سيناء",
+          "name_en": "Sinai Liberation Day",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-05-07",
+          "name_ar": "عيد العمال",
+          "name_en": "Labour Day",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-05-26",
+          "name_ar": "وقفة عيد الأضحى المبارك",
+          "name_en": "Arafat Day (Eid al-Adha eve)",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "days": 1
+        },
+        {
+          "date": "2026-05-27",
+          "name_ar": "عيد الأضحى المبارك",
+          "name_en": "Eid al-Adha",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "end_date": "2026-05-31",
+          "days": 5
+        },
+        {
+          "date": "2026-06-18",
+          "name_ar": "رأس السنة الهجرية",
+          "name_en": "Islamic New Year",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "days": 1
+        },
+        {
+          "date": "2026-07-02",
+          "name_ar": "ثورة ٣٠ يونيو",
+          "name_en": "June 30 Revolution",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-07-23",
+          "name_ar": "ثورة ٢٣ يوليو",
+          "name_en": "23 July Revolution",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-08-27",
+          "name_ar": "المولد النبوي الشريف",
+          "name_en": "Prophet's Birthday (Mawlid)",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "days": 1
+        },
+        {
+          "date": "2026-10-06",
+          "name_ar": "عيد القوات المسلحة",
+          "name_en": "Armed Forces Day",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        }
+      ]
+    },
+    "/holidays?year=2026&date=2026-05-27": {
+      "country": "EG",
+      "year": 2026,
+      "confirmed": true,
+      "updated_at": "2026-12-11T12:00:00+02:00",
+      "source": {
+        "name": "رئاسة الجمهورية - العطلات الرسمية لعام ٢٠٢٦",
+        "name_en": "Presidency of Egypt - official holidays for 2026",
+        "url": "https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/",
+        "official": true,
+        "verified_at": "2026-12-11"
+      },
+      "count": 13,
+      "holidays": [
+        {
+          "date": "2026-01-07",
+          "name_ar": "عيد الميلاد المجيد",
+          "name_en": "Coptic Christmas",
+          "type": "religious",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-01-29",
+          "name_ar": "ثورة ٢٥ يناير وعيد الشرطة",
+          "name_en": "25 January Revolution and Police Day",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-03-19",
+          "name_ar": "عيد الفطر المبارك",
+          "name_en": "Eid al-Fitr",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "end_date": "2026-03-23",
+          "days": 5
+        },
+        {
+          "date": "2026-04-13",
+          "name_ar": "عيد شم النسيم",
+          "name_en": "Sham El-Nessim",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-04-25",
+          "name_ar": "عيد تحرير سيناء",
+          "name_en": "Sinai Liberation Day",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-05-07",
+          "name_ar": "عيد العمال",
+          "name_en": "Labour Day",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-05-26",
+          "name_ar": "وقفة عيد الأضحى المبارك",
+          "name_en": "Arafat Day (Eid al-Adha eve)",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "days": 1
+        },
+        {
+          "date": "2026-05-27",
+          "name_ar": "عيد الأضحى المبارك",
+          "name_en": "Eid al-Adha",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "end_date": "2026-05-31",
+          "days": 5
+        },
+        {
+          "date": "2026-06-18",
+          "name_ar": "رأس السنة الهجرية",
+          "name_en": "Islamic New Year",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "days": 1
+        },
+        {
+          "date": "2026-07-02",
+          "name_ar": "ثورة ٣٠ يونيو",
+          "name_en": "June 30 Revolution",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-07-23",
+          "name_ar": "ثورة ٢٣ يوليو",
+          "name_en": "23 July Revolution",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        },
+        {
+          "date": "2026-08-27",
+          "name_ar": "المولد النبوي الشريف",
+          "name_en": "Prophet's Birthday (Mawlid)",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "days": 1
+        },
+        {
+          "date": "2026-10-06",
+          "name_ar": "عيد القوات المسلحة",
+          "name_en": "Armed Forces Day",
+          "type": "national",
+          "status": "confirmed",
+          "days": 1
+        }
+      ],
+      "query": {
+        "date": "2026-05-27",
+        "is_holiday": true,
+        "holiday": {
+          "date": "2026-05-27",
+          "name_ar": "عيد الأضحى المبارك",
+          "name_en": "Eid al-Adha",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "end_date": "2026-05-31",
+          "days": 5
+        },
+        "next_holiday": {
+          "date": "2026-05-27",
+          "name_ar": "عيد الأضحى المبارك",
+          "name_en": "Eid al-Adha",
+          "type": "religious",
+          "status": "confirmed",
+          "lunar": true,
+          "end_date": "2026-05-31",
+          "days": 5,
+          "days_away": 0
+        }
+      }
+    },
+    "/rates": {
+      "country": "EG",
+      "base": "EGP",
+      "official": true,
+      "updated_at": "2026-12-11T14:03:40.670Z",
+      "source": {
+        "name": "Central Bank of Egypt - Exchange Rates",
+        "name_ar": "البنك المركزي المصري - أسعار الصرف",
+        "url": "https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates",
+        "official": true,
+        "page_updated": "10 Dec 2026"
+      },
+      "rates": {
+        "USD": {
+          "buy": 54.1996,
+          "sell": 54.2996,
+          "mid": 54.2496
+        },
+        "EUR": {
+          "buy": 58.7849,
+          "sell": 59.1703,
+          "mid": 58.9776
+        },
+        "GBP": {
+          "buy": 70.5028,
+          "sell": 70.8772,
+          "mid": 70.69
+        },
+        "CHF": {
+          "buy": 63.0961,
+          "sell": 63.7918,
+          "mid": 63.444
+        },
+        "JPY": {
+          "buy": 0.3362,
+          "sell": 0.3378,
+          "mid": 0.337
+        },
+        "SAR": {
+          "buy": 14.4359,
+          "sell": 14.4618,
+          "mid": 14.4489
+        },
+        "KWD": {
+          "buy": 175.2047,
+          "sell": 175.4713,
+          "mid": 175.338
+        },
+        "AED": {
+          "buy": 14.7546,
+          "sell": 14.7867,
+          "mid": 14.7707
+        },
+        "CNY": {
+          "buy": 8.1215,
+          "sell": 8.1405,
+          "mid": 8.131
+        }
+      },
+      "gold": {
+        "source": {
+          "name": "gold-api.com - international spot price (USD/oz)",
+          "url": "https://api.gold-api.com/price/XAU",
+          "official": false,
+          "updated_at": "2026-12-11T14:03:24Z"
+        },
+        "usd_per_ounce": 3721.09,
+        "usd_egp_mid_used": 54.2496,
+        "egp_per_gram": {
+          "k24": 6490.2,
+          "k22": 5949.35,
+          "k21": 5678.92,
+          "k18": 4867.65
+        },
+        "note": "Indicative only: international spot converted at the CBE mid rate. Not a Cairo gold-market quote and it carries no making charge."
+      },
+      "warnings": [],
+      "note": "CBE buy/sell are average market rates in EGP, published on working days. The CBE page date is in source.page_updated."
+    },
+    "/fuel": {
+      "country": "EG",
+      "currency": "EGP",
+      "updated_at": "2026-12-11T12:00:00+02:00",
+      "effective_date": "2026-12-09",
+      "age_days": 2,
+      "source": {
+        "name": "لجنة التسعير التلقائي للمنتجات البترولية - قرارات منشورة في الجريدة الرسمية",
+        "name_en": "Automatic Fuel Pricing Committee - decisions published in the Official Gazette",
+        "official": true,
+        "gazette_decrees": [
+          "2595/2026",
+          "2597/2026",
+          "2598/2026",
+          "3945/2026",
+          "3946/2026"
+        ],
+        "url": "https://www.youm7.com/story/2026/12/10/%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D8%AF%D8%A9-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D8%AA%D9%86%D8%B4%D8%B1-%D9%82%D8%B1%D8%A7%D8%B1-%D9%84%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D9%84%D9%82%D8%A7%D8%A6%D9%89-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AA%D8%B1%D9%88%D9%84%D9%8A%D8%A9/7650164",
+        "corroborating_url": "https://www.almasryalyoum.com/news/details/4434928",
+        "verified_at": "2026-12-11"
+      },
+      "review": "quarterly - the committee meets at the end of each fiscal quarter",
+      "products": [
+        {
+          "id": "gasoline_95",
+          "name_ar": "بنزين ٩٥",
+          "name_en": "Gasoline 95",
+          "price": 26.5,
+          "unit": "EGP/litre"
+        },
+        {
+          "id": "gasoline_92",
+          "name_ar": "بنزين ٩٢",
+          "name_en": "Gasoline 92",
+          "price": 24.5,
+          "unit": "EGP/litre"
+        },
+        {
+          "id": "gasoline_80",
+          "name_ar": "بنزين ٨٠",
+          "name_en": "Gasoline 80",
+          "price": 22.75,
+          "unit": "EGP/litre"
+        },
+        {
+          "id": "diesel",
+          "name_ar": "السولار",
+          "name_en": "Diesel",
+          "price": 22.5,
+          "unit": "EGP/litre"
+        },
+        {
+          "id": "lpg_12_5kg",
+          "name_ar": "أسطوانة بوتاجاز ١٢.٥ كجم",
+          "name_en": "LPG cylinder 12.5 kg",
+          "price": 300,
+          "unit": "EGP/cylinder"
+        },
+        {
+          "id": "lpg_25kg",
+          "name_ar": "أسطوانة بوتاجاز ٢٥ كجم",
+          "name_en": "LPG cylinder 25 kg",
+          "price": 600,
+          "unit": "EGP/cylinder"
+        },
+        {
+          "id": "cng",
+          "name_ar": "غاز تموين السيارات",
+          "name_en": "Compressed natural gas (CNG)",
+          "price": 15.5,
+          "unit": "EGP/m3"
+        }
+      ],
+      "note": "Curated snapshot of the committee's published decision. There is no machine-readable official feed, so the numbers are updated by hand when a new decision is gazetted; age_days tells you how old they are."
+    }
+  }
+}
