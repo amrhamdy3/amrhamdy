@@ -1,0 +1,104 @@
+{
+  "serverName": "Arabic Text API",
+  "serverDescription": "Arabic text tools for agents: normalize Arabic text for search and matching, detect the dialect of a message (Egyptian, Gulf, Levantine, Maghrebi, Iraqi or MSA), and add diacritics (tashkeel) with per-word confidence. Use it to clean user-generated Arabic before search or dedupe, to route Arabic messages to the right team, and to prepare Arabic text for reading or speech. Diacritization is partial by design: every word carries a confidence score and unknown words are returned unchanged.",
+  "upstreamBaseUrl": "https://arabic-text-api.<YOUR-SUBDOMAIN>.workers.dev",
+  "tags": [
+    "arabic",
+    "nlp",
+    "dialect",
+    "normalization",
+    "tashkeel"
+  ],
+  "isPrivate": true,
+  "requireAgentAuth": false,
+  "sharedStaticParams": {
+    "headers": [
+      {
+        "name": "X-Api-Key",
+        "value": "<BACKEND_KEY>"
+      }
+    ]
+  },
+  "endpoints": [
+    {
+      "path_pattern": "/health",
+      "upstream_path_pattern": "/health",
+      "method": "GET",
+      "description": "Health check. Returns ok, version and the list of endpoints. Free.",
+      "price": 0,
+      "enabled": true
+    },
+    {
+      "path_pattern": "/normalize",
+      "upstream_path_pattern": "/normalize",
+      "method": "POST",
+      "description": "Normalize Arabic text: strip tashkeel and tatweel, unify alef and ya forms, convert Arabic-Indic digits to ASCII, normalize punctuation and whitespace. Returns the cleaned text plus a count per rule applied. Use it before search, matching or dedupe.",
+      "price": 0.0008,
+      "enabled": true,
+      "input_schema": {
+        "bodyFields": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "description": "Arabic text to normalize, up to 5000 characters."
+          }
+        ]
+      }
+    },
+    {
+      "path_pattern": "/dialect",
+      "upstream_path_pattern": "/dialect",
+      "method": "POST",
+      "description": "Detect the Arabic dialect of a message: egyptian, gulf, levantine, maghrebi, iraqi, msa, arabizi or latin. Returns the label, a confidence score, per-dialect scores and the cue words that matched.",
+      "price": 0.001,
+      "enabled": true,
+      "input_schema": {
+        "bodyFields": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "description": "Arabic text to classify, up to 5000 characters."
+          }
+        ]
+      }
+    },
+    {
+      "path_pattern": "/tashkeel",
+      "upstream_path_pattern": "/tashkeel",
+      "method": "POST",
+      "description": "Add Arabic diacritics (tashkeel) to text. Returns the diacritized text, a coverage ratio and the number of words diacritized. Partial by design: words outside the lexicon are returned unchanged, and case endings are heuristic. Add ?detail=1 to get per-word confidence.",
+      "price": 0.001,
+      "enabled": true,
+      "input_schema": {
+        "bodyFields": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "description": "Arabic text to diacritize, up to 5000 characters."
+          }
+        ]
+      }
+    },
+    {
+      "path_pattern": "/analyze",
+      "upstream_path_pattern": "/analyze",
+      "method": "POST",
+      "description": "All three in one call: normalized text, dialect detection and tashkeel for the same input. Cheaper than three separate calls.",
+      "price": 0.002,
+      "enabled": true,
+      "input_schema": {
+        "bodyFields": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "description": "Arabic text to analyze, up to 5000 characters."
+          }
+        ]
+      }
+    }
+  ]
+}
