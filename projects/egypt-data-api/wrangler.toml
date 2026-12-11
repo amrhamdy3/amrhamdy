@@ -1,0 +1,11 @@
+name = "egypt-data-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# No secrets, no KV, no D1, no bindings. The Cloudflare free plan (100k
+# requests/day) is enough for launch.
+#
+#   npx wrangler deploy
+#
+# Then the base URL is https://egypt-data-api.<your-subdomain>.workers.dev
+# and the three routes are /holidays, /rates and /fuel.
