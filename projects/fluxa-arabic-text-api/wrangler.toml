@@ -1,0 +1,6 @@
+name = "arabic-text-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Secret (set once, never in this file):
+#   npx wrangler secret put ARABIC_API_KEY
