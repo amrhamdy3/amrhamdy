@@ -1,0 +1,40 @@
+{
+  "_note": "Publish body for the FluxA AgentMarket router. Replace upstreamBaseUrl with the deployed workers.dev URL, then POST to https://router.fluxapay.xyz/configs/api with an Authorization: Bearer fxa_live_... header. Prices follow docs/egypt-data-api-launch-plan: holidays 0.005, rates 0.01, fuel 0.005.",
+  "serverName": "Egypt Data API",
+  "serverDescription": "Official Egyptian public holidays, Central Bank of Egypt USD/EGP and other official rates with indicative gold per gram, and current petrol, diesel, LPG and CNG prices. Every response carries updated_at and source.",
+  "upstreamBaseUrl": "https://egypt-data-api.YOUR-SUBDOMAIN.workers.dev",
+  "tags": ["egypt", "mena", "arabic", "holidays", "fx", "gold", "fuel", "official-data"],
+  "isPrivate": false,
+  "requireAgentAuth": false,
+  "status": "draft",
+  "endpoints": [
+    {
+      "path_pattern": "/holidays",
+      "method": "GET",
+      "price": 0.005,
+      "description": "Official Egyptian public holidays for a year (2026 confirmed, 2027 estimated). Query: year=YYYY, optional date=YYYY-MM-DD to ask whether a specific day is a holiday and what the next one is.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "year": { "type": "integer", "description": "Four digit year, e.g. 2026" },
+          "date": { "type": "string", "description": "Optional YYYY-MM-DD to check a single day" }
+        },
+        "required": []
+      }
+    },
+    {
+      "path_pattern": "/rates",
+      "method": "GET",
+      "price": 0.01,
+      "description": "Central Bank of Egypt official buy/sell rates in EGP for USD, EUR, GBP, CHF, JPY, SAR, AED, KWD and CNY, plus indicative gold per gram for 24/22/21/18 karat. Marks official true/false and carries updated_at, source and warnings.",
+      "input_schema": { "type": "object", "properties": {}, "required": [] }
+    },
+    {
+      "path_pattern": "/fuel",
+      "method": "GET",
+      "price": 0.005,
+      "description": "Current Egyptian fuel prices from the automatic pricing committee's gazetted decision: gasoline 95/92/80, diesel, LPG cylinders and CNG, with effective_date and age_days.",
+      "input_schema": { "type": "object", "properties": {}, "required": [] }
+    }
+  ]
+}
