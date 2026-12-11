@@ -1,0 +1,11 @@
+{
+  "name": "egypt-data-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Egypt public holidays, official FX/gold rates and fuel prices as one Cloudflare Worker.",
+  "scripts": {
+    "test": "node test.mjs",
+    "deploy": "wrangler deploy"
+  }
+}
