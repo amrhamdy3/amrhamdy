@@ -89,7 +89,7 @@ for (const [from, to] of pages) {
   console.log(`${to}: ${html.length} bytes`);
 }
 
-for (const asset of ["styles.css", "app.js", "favicon.svg"]) {
+for (const asset of ["styles.css", "app.js", "favicon.svg", "_headers"]) {
   copyFileSync(at(`static/${asset}`), at(`dist/${asset}`));
 }
 
