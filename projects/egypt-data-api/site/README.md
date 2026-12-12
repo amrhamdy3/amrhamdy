@@ -24,7 +24,7 @@ only.
 | --- | --- |
 | `templates/` | The two pages with `{{EX_*}}` placeholders for the example responses |
 | `captured/` | Real responses captured on 2026-12-12, the source of those examples |
-| `static/` | `styles.css`, `app.js`, `favicon.svg` |
+| `static/` | `styles.css`, `app.js`, `favicon.svg`, `_headers` |
 | `dist/` | The built site, and what gets deployed |
 | `build.mjs` | Templates + captured + static to `dist/` |
 
@@ -42,3 +42,11 @@ only.
 
 When a response shape changes, recapture `captured/*.json` from the live
 worker, rebuild, and redeploy.
+
+## Security headers
+
+`static/_headers` is uploaded with `dist/` and sets a content security policy,
+`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` and the cache
+rules for `styles.css`, `app.js` and the static files. `build.mjs` copies it into
+`dist/` with the other assets, so a rebuild does not drop it. The live page
+serves those headers: check with `curl -sI https://egypt-data-api.pages.dev/`.
