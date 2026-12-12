@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egypt Data API: public holidays, central bank rates and fuel prices</title>
+<meta name="description" content="One API for Egyptian public holidays, Central Bank of Egypt exchange rates with indicative gold, and fuel prices. Every response carries its source and update time. No key required.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://egypt-data-api.pages.dev/en/">
+<link rel="alternate" hreflang="ar" href="https://egypt-data-api.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://egypt-data-api.pages.dev/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Egypt Data API">
+<meta property="og:description" content="Public holidays, central bank rates with gold, and fuel prices in one call. Every response carries its source and update time.">
+<meta property="og:url" content="https://egypt-data-api.pages.dev/en/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/en/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 22 16 11.5 23.5 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="24.6" r="1.5" fill="currentColor"/></svg>
+      <span class="brand-name">Egypt Data API</span>
+    </a>
+    <nav class="nav">
+      <a href="#live">Try it</a>
+      <a href="#endpoints">Routes</a>
+      <a href="#sources">Sources</a>
+      <a href="#limits">Limits</a>
+      <a href="#start">Start</a>
+    </nav>
+    <span class="status-pill" id="api-status"><span class="dot"></span><span id="api-status-text">checking</span></span>
+    <a class="lang-switch" href="/" hreflang="ar" lang="ar">العربية</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Four routes · official data · on Cloudflare Workers</p>
+    <h1>Egypt's official data<br><span class="ink-soft">in one call, with its source attached.</span></h1>
+    <p class="lede">
+      Public holidays, Central Bank of Egypt rates with gold, and petrol and diesel prices.
+      Every response carries <code>updated_at</code> and <code>source</code>, so you can see where a number came from
+      and when it last moved, without asking anyone.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#live">Try the routes now</a>
+      <a class="btn btn-ghost" href="#start">How to start</a>
+    </div>
+    <ul class="hero-facts">
+      <li>No key, no signup</li>
+      <li>CORS open for browser calls</li>
+      <li>30 minute cache on rates</li>
+      <li>2026 confirmed · 2027 estimated</li>
+    </ul>
+  </section>
+
+  <section id="live" class="wrap section">
+    <div class="section-head">
+      <h2>Real responses, not screenshots</h2>
+      <p>These tabs call the live service from your browser. What you see is what you get back, with the same numbers and the same <code>updated_at</code>.</p>
+    </div>
+
+    <div class="live-panel">
+      <div class="live-tabs" id="live-tabs" role="tablist" aria-label="Routes">
+        <button class="tab" type="button" role="tab" aria-selected="true" data-path="/health">/health</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-path="/holidays?year=2026">/holidays?year=2026</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-path="/rates">/rates</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-path="/fuel">/fuel</button>
+      </div>
+      <div class="live-meta">
+        <span class="state" id="live-state"><span class="dot"></span><span id="live-state-text"></span></span>
+        <span class="url" id="live-url">https://egypt-data-api.amr-hamdy-ah93.workers.dev/health</span>
+        <span id="live-time"></span>
+      </div>
+      <pre class="live-body" id="live-pre">Fetching the live response…</pre>
+    </div>
+  </section>
+
+  <section id="endpoints" class="wrap section">
+    <div class="section-head">
+      <h2>Routes</h2>
+      <p>All <code>GET</code>, all <code>JSON</code>. Base URL: <code>https://egypt-data-api.amr-hamdy-ah93.workers.dev</code></p>
+    </div>
+
+    <div class="ep-list">
+
+      <article class="ep-card" data-path="/health">
+        <div class="ep-head">
+          <span class="method">GET</span>
+          <h3 class="ep-route">/health</h3>
+          <span class="ep-state"><span class="dot"></span><span class="ep-state-text">saved example</span></span>
+        </div>
+        <div class="ep-body">
+          <p>A quick check: is the service up, which version, the list of routes, and a summary of the sources behind each one. It does not touch any upstream, it answers from the Worker itself.</p>
+          <p class="src"><span class="k">Source</span><span class="v"><span>None. The Worker answers from its own code</span></span></p>
+          <p class="src"><span class="k">Updated</span><span class="v"><span dir="ltr">generated_at</span><span>in every response</span></span></p>
+          <div class="cap"><span class="cap-note">Saved example · 12 December 2026 · full response</span><a href="https://egypt-data-api.amr-hamdy-ah93.workers.dev/health" target="_blank" rel="noopener">Open it directly</a></div>
+          <pre class="json">{
+  "status": "ok",
+  "service": "egypt-data-api",
+  "version": "1.0.0",
+  "country": "EG",
+  "generated_at": "2026-12-12T06:52:33.599Z",
+  "endpoints": [
+    "/holidays?year=YYYY",
+    "/holidays?year=YYYY&amp;date=YYYY-MM-DD",
+    "/rates",
+    "/fuel"
+  ],
+  "data": {
+    "holidays": {
+      "available_years": [
+        2026,
+        2027
+      ],
+      "confirmed_years": [
+        2026
+      ],
+      "source": "Presidency of Egypt (2026), estimated for later years"
+    },
+    "rates": {
+      "primary": "Central Bank of Egypt (official, scraped server-side)",
+      "fallback": "open.er-api.com (market, used only if CBE fails)",
+      "gold": "gold-api.com international spot (indicative)",
+      "cache_seconds": 1800
+    },
+    "fuel": {
+      "mode": "curated snapshot",
+      "effective_date": "2026-12-09"
+    }
+  }
+}</pre>
+        </div>
+      </article>
+
+      <article class="ep-card" data-path="/holidays?year=2026">
+        <div class="ep-head">
+          <span class="method">GET</span>
+          <h3 class="ep-route">/holidays?year=2026</h3>
+          <span class="ep-state"><span class="dot"></span><span class="ep-state-text">saved example</span></span>
+        </div>
+        <div class="ep-body">
+          <p>A full year of official holidays with a <code>count</code> and a status per entry. Add <code>&amp;date=2026-05-27</code> and the same response also answers two more questions: is that day a holiday, and what is the next one and how many days away.</p>
+          <p class="src"><span class="k">Source</span><span class="v"><a href="https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/" target="_blank" rel="noopener">Presidency of Egypt, official holidays</a><span class="tag official">official</span></span></p>
+          <p class="src"><span class="k">Years</span><span class="v"><span>2026 confirmed (13 holidays) · 2027 estimated</span></span></p>
+          <p class="src"><span class="k">Last update</span><span class="v"><span dir="ltr">2026-12-11</span><span class="muted">from <span dir="ltr">source.verified_at</span></span></span></p>
+          <div class="cap"><span class="cap-note">Saved example · 12 December 2026 · 3 of 13 holidays</span><a href="https://egypt-data-api.amr-hamdy-ah93.workers.dev/holidays?year=2026" target="_blank" rel="noopener">Open it directly</a></div>
+          <pre class="json">{
+  "country": "EG",
+  "year": 2026,
+  "confirmed": true,
+  "updated_at": "2026-12-11T12:00:00+02:00",
+  "source": {
+    "name": "رئاسة الجمهورية - العطلات الرسمية لعام ٢٠٢٦",
+    "name_en": "Presidency of Egypt - official holidays for 2026",
+    "url": "https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/",
+    "official": true,
+    "verified_at": "2026-12-11"
+  },
+  "count": 13,
+  "holidays": [
+    {
+      "date": "2026-01-07",
+      "name_ar": "عيد الميلاد المجيد",
+      "name_en": "Coptic Christmas",
+      "type": "religious",
+      "status": "confirmed",
+      "days": 1
+    },
+    {
+      "date": "2026-01-29",
+      "name_ar": "ثورة ٢٥ يناير وعيد الشرطة",
+      "name_en": "25 January Revolution and Police Day",
+      "type": "national",
+      "status": "confirmed",
+      "days": 1
+    },
+    {
+      "date": "2026-03-19",
+      "name_ar": "عيد الفطر المبارك",
+      "name_en": "Eid al-Fitr",
+      "type": "religious",
+      "status": "confirmed",
+      "lunar": true,
+      "end_date": "2026-03-23",
+      "days": 5
+    }
+  ]
+}</pre>
+        </div>
+      </article>
+
+      <article class="ep-card" data-path="/rates">
+        <div class="ep-head">
+          <span class="method">GET</span>
+          <h3 class="ep-route">/rates</h3>
+          <span class="ep-state"><span class="dot"></span><span class="ep-state-text">saved example</span></span>
+        </div>
+        <div class="ep-body">
+          <p>Central Bank buy and sell rates for nine currencies: USD, EUR, GBP, CHF, JPY, SAR, AED, KWD and CNY, plus gold per gram for 24, 22, 21 and 18 karat. Cached 30 minutes at the edge, and the <code>x-cache</code> header says hit or miss.</p>
+          <p class="src"><span class="k">Source</span><span class="v"><a href="https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates" target="_blank" rel="noopener">Central Bank of Egypt, exchange rates</a><span class="tag official">official</span><span class="muted">page dated <span dir="ltr">10 Dec 2026</span></span></span></p>
+          <p class="src"><span class="k">Gold</span><span class="v"><span>international spot × CBE mid rate, per gram</span><span class="tag market">indicative</span></span></p>
+          <p class="src"><span class="k">Last update</span><span class="v"><span dir="ltr">updated_at</span><span>in every response; the source page date is in <span dir="ltr">source.page_updated</span></span></span></p>
+          <div class="cap"><span class="cap-note">Saved example · 12 December 2026 · 2 of 9 currencies</span><a href="https://egypt-data-api.amr-hamdy-ah93.workers.dev/rates" target="_blank" rel="noopener">Open it directly</a></div>
+          <pre class="json">{
+  "country": "EG",
+  "base": "EGP",
+  "official": true,
+  "updated_at": "2026-12-12T06:52:35.802Z",
+  "source": {
+    "name": "Central Bank of Egypt - Exchange Rates",
+    "name_ar": "البنك المركزي المصري - أسعار الصرف",
+    "url": "https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates",
+    "official": true,
+    "page_updated": "10 Dec 2026"
+  },
+  "rates": {
+    "USD": {
+      "buy": 54.1996,
+      "sell": 54.2996,
+      "mid": 54.2496
+    },
+    "EUR": {
+      "buy": 58.7849,
+      "sell": 59.1703,
+      "mid": 58.9776
+    }
+  },
+  "gold": {
+    "source": {
+      "name": "gold-api.com - international spot price (USD/oz)",
+      "url": "https://api.gold-api.com/price/XAU",
+      "official": false,
+      "updated_at": "2026-12-12T06:52:26Z"
+    },
+    "usd_per_ounce": 3731.42,
+    "usd_egp_mid_used": 54.2496,
+    "egp_per_gram": {
+      "k24": 6508.21,
+      "k22": 5965.86,
+      "k21": 5694.69,
+      "k18": 4881.16
+    },
+    "note": "Indicative only: international spot converted at the CBE mid rate. Not a Cairo gold-market quote and it carries no making charge."
+  },
+  "warnings": [],
+  "note": "CBE buy/sell are average market rates in EGP, published on working days. The CBE page date is in source.page_updated."
+}</pre>
+        </div>
+      </article>
+
+      <article class="ep-card" data-path="/fuel">
+        <div class="ep-head">
+          <span class="method">GET</span>
+          <h3 class="ep-route">/fuel</h3>
+          <span class="ep-state"><span class="dot"></span><span class="ep-state-text">saved example</span></span>
+        </div>
+        <div class="ep-body">
+          <p>Fuel prices from the automatic pricing committee's decision: 95, 92 and 80 octane petrol, diesel, 12.5 kg and 25 kg LPG cylinders, and CNG. Each response carries <code>effective_date</code> and <code>age_days</code>, so you can see how old the number is instead of trusting it blindly.</p>
+          <p class="src"><span class="k">Source</span><span class="v"><a href="https://www.almasryalyoum.com/news/details/4434928" target="_blank" rel="noopener">Official Gazette, decrees 2595, 2597, 2598, 3945 and 3946 of 2026</a><span class="tag official">official</span></span></p>
+          <p class="src"><span class="k">Last update</span><span class="v"><span>effective <span dir="ltr">2026-12-09</span></span><span class="muted">reviewed quarterly</span></span></p>
+          <div class="cap"><span class="cap-note">Saved example · 12 December 2026 · 2 of 7 products</span><a href="https://egypt-data-api.amr-hamdy-ah93.workers.dev/fuel" target="_blank" rel="noopener">Open it directly</a></div>
+          <pre class="json">{
+  "country": "EG",
+  "currency": "EGP",
+  "updated_at": "2026-12-11T12:00:00+02:00",
+  "effective_date": "2026-12-09",
+  "age_days": 3,
+  "source": {
+    "name": "لجنة التسعير التلقائي للمنتجات البترولية - قرارات منشورة في الجريدة الرسمية",
+    "name_en": "Automatic Fuel Pricing Committee - decisions published in the Official Gazette",
+    "official": true,
+    "gazette_decrees": [
+      "2595/2026",
+      "2597/2026",
+      "2598/2026",
+      "3945/2026",
+      "3946/2026"
+    ],
+    "url": "https://www.youm7.com/story/2026/12/10/%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D8%AF%D8%A9-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D8%AA%D9%86%D8%B4%D8%B1-%D9%82%D8%B1%D8%A7%D8%B1-%D9%84%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D9%84%D9%82%D8%A7%D8%A6%D9%89-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AA%D8%B1%D9%88%D9%84%D9%8A%D8%A9/7650164",
+    "corroborating_url": "https://www.almasryalyoum.com/news/details/4434928",
+    "verified_at": "2026-12-11"
+  },
+  "review": "quarterly - the committee meets at the end of each fiscal quarter",
+  "products": [
+    {
+      "id": "gasoline_95",
+      "name_ar": "بنزين ٩٥",
+      "name_en": "Gasoline 95",
+      "price": 26.5,
+      "unit": "EGP/litre"
+    },
+    {
+      "id": "gasoline_92",
+      "name_ar": "بنزين ٩٢",
+      "name_en": "Gasoline 92",
+      "price": 24.5,
+      "unit": "EGP/litre"
+    }
+  ],
+  "note": "Curated snapshot of the committee's published decision. There is no machine-readable official feed, so the numbers are updated by hand when a new decision is gazetted; age_days tells you how old they are."
+}</pre>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="sources" class="wrap section">
+    <div class="section-head">
+      <h2>Where the numbers come from</h2>
+      <p>Every source was fetched and checked before it was wired in, and the result is logged in <code>SOURCES.md</code> in the repo. Last check: 11 December 2026.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Source</th><th>Feeds</th><th>Official?</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/" target="_blank" rel="noopener">Presidency of Egypt</a></td><td>2026 holidays</td><td class="yes">yes</td></tr>
+          <tr><td><a href="https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates" target="_blank" rel="noopener">Central Bank of Egypt</a></td><td>exchange rates</td><td class="yes">yes</td></tr>
+          <tr><td><a href="https://api.gold-api.com/price/XAU" target="_blank" rel="noopener">gold-api.com</a></td><td>international gold spot, converted to EGP per gram</td><td class="no">no, indicative</td></tr>
+          <tr><td><a href="https://open.er-api.com/v6/latest/USD" target="_blank" rel="noopener">open.er-api.com</a></td><td>market rates, fallback only, if the CBE page fails</td><td class="no">no, fallback</td></tr>
+          <tr><td>Official Gazette<br><span class="muted">decrees 2595 · 2597 · 2598 · 3945 · 3946 of 2026</span></td><td>fuel prices</td><td class="yes">yes</td></tr>
+          <tr><td><a href="https://aladhan.com/" target="_blank" rel="noopener">api.aladhan.com</a></td><td>Hijri conversion for the estimated 2027 dates</td><td class="no">no</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="drops">
+      Tried and dropped: <span dir="ltr">date.nager.at</span> because its Egyptian data is wrong (Eid al-Fitr missing, Mawlid on a different day than the announced one),
+      <span dir="ltr">data-asg.goldprice.org</span> because it answered with a payload ten days old while presenting it as a live quote,
+      and <span dir="ltr">api.frankfurter.dev</span> because it does not carry the Egyptian pound at all.
+    </p>
+  </section>
+
+  <section id="limits" class="wrap section">
+    <div class="section-head">
+      <h2>Limits, and what happens when a source fails</h2>
+      <p>Every number has an edge. The edge is written here, not hidden in the response.</p>
+    </div>
+    <div class="notes">
+      <div class="note-card">
+        <h3>If the Central Bank page fails</h3>
+        <p>The route falls back to market rates from <span dir="ltr">open.er-api.com</span>, sets <code>official: false</code>, and puts the reason in <code>warnings</code>. It never returns a 500 because an upstream is down. Buy and sell stay empty, because the market source has no spread, and an empty field is more honest than a guessed one.</p>
+      </div>
+      <div class="note-card">
+        <h3>Gold is derived, not quoted</h3>
+        <p>International spot × the CBE mid rate, per gram. It is not a Cairo gold-market quote and it carries no making charge. If no usable USD rate is available, gold is dropped rather than guessed.</p>
+      </div>
+      <div class="note-card">
+        <h3>The CBE publishes on working days</h3>
+        <p>On a Friday or a public holiday, <code>page_updated</code> is the last working day. That is the bank's own behaviour, not a delay in the service.</p>
+      </div>
+      <div class="note-card">
+        <h3>Fuel is a curated snapshot</h3>
+        <p>There is no machine-readable official feed for Egyptian fuel prices. The numbers are updated by hand when a decision is gazetted, and <code>age_days</code> tells you how old they are.</p>
+      </div>
+      <div class="note-card">
+        <h3>Holidays cover 2026 and 2027 only</h3>
+        <p>2027 has not been announced: fixed national dates are <code>status: "fixed"</code> and lunar dates are <code>status: "estimated"</code>, with the method in <code>source.method</code>. An unknown year returns <code>404</code> with <code>available_years</code>, never an empty list.</p>
+      </div>
+      <div class="note-card">
+        <h3>No rate limiting inside the Worker</h3>
+        <p>The real ceiling is Cloudflare's free plan: 100k requests a day. If you need more than that, that is a different conversation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="wrap section">
+    <div class="section-head">
+      <h2>Start using it</h2>
+      <p>No key, no signup. Call the route:</p>
+    </div>
+    <div class="start-card">
+      <pre class="code">curl -sS "https://egypt-data-api.amr-hamdy-ah93.workers.dev/rates"</pre>
+      <pre class="code">const res = await fetch("https://egypt-data-api.amr-hamdy-ah93.workers.dev/holidays?year=2026&amp;date=2026-05-27");
+const { query } = await res.json();
+
+query.is_holiday;        // true
+query.next_holiday.date; // "2026-05-27"</pre>
+      <div class="links">
+        <a href="https://github.com/amrhamdy3/amrhamdy/tree/main/projects/egypt-data-api" target="_blank" rel="noopener">Code and README</a>
+        <a href="https://github.com/amrhamdy3/amrhamdy/blob/main/projects/egypt-data-api/docs/runbook-ar.md" target="_blank" rel="noopener">Arabic runbook</a>
+        <a href="https://github.com/amrhamdy3/amrhamdy/blob/main/projects/egypt-data-api/SOURCES.md" target="_blank" rel="noopener">Source verification log</a>
+      </div>
+      <p class="fineprint">
+        Runs on Cloudflare Workers, a single file with no dependencies and no build step. JSON responses with CORS open, so they work straight from a browser.
+        Calling the Worker directly is open without a key today.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Egypt Data API, version 1.0</p>
+    <p class="muted">Numbers come from their published sources, and every response carries the source and update time. <a href="/" hreflang="ar" lang="ar">العربية</a></p>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
