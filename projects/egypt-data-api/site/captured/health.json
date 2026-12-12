@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "service": "egypt-data-api",
+  "version": "1.0.0",
+  "country": "EG",
+  "generated_at": "2026-12-12T06:52:33.599Z",
+  "endpoints": [
+    "/holidays?year=YYYY",
+    "/holidays?year=YYYY&date=YYYY-MM-DD",
+    "/rates",
+    "/fuel"
+  ],
+  "data": {
+    "holidays": {
+      "available_years": [
+        2026,
+        2027
+      ],
+      "confirmed_years": [
+        2026
+      ],
+      "source": "Presidency of Egypt (2026), estimated for later years"
+    },
+    "rates": {
+      "primary": "Central Bank of Egypt (official, scraped server-side)",
+      "fallback": "open.er-api.com (market, used only if CBE fails)",
+      "gold": "gold-api.com international spot (indicative)",
+      "cache_seconds": 1800
+    },
+    "fuel": {
+      "mode": "curated snapshot",
+      "effective_date": "2026-12-09"
+    }
+  }
+}

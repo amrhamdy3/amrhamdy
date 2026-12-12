@@ -1,0 +1,127 @@
+{
+  "country": "EG",
+  "year": 2026,
+  "confirmed": true,
+  "updated_at": "2026-12-11T12:00:00+02:00",
+  "source": {
+    "name": "رئاسة الجمهورية - العطلات الرسمية لعام ٢٠٢٦",
+    "name_en": "Presidency of Egypt - official holidays for 2026",
+    "url": "https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/",
+    "official": true,
+    "verified_at": "2026-12-11"
+  },
+  "count": 13,
+  "holidays": [
+    {
+      "date": "2026-01-07",
+      "name_ar": "عيد الميلاد المجيد",
+      "name_en": "Coptic Christmas",
+      "type": "religious",
+      "status": "confirmed",
+      "days": 1
+    },
+    {
+      "date": "2026-01-29",
+      "name_ar": "ثورة ٢٥ يناير وعيد الشرطة",
+      "name_en": "25 January Revolution and Police Day",
+      "type": "national",
+      "status": "confirmed",
+      "days": 1
+    },
+    {
+      "date": "2026-03-19",
+      "name_ar": "عيد الفطر المبارك",
+      "name_en": "Eid al-Fitr",
+      "type": "religious",
+      "status": "confirmed",
+      "lunar": true,
+      "end_date": "2026-03-23",
+      "days": 5
+    },
+    {
+      "date": "2026-04-13",
+      "name_ar": "عيد شم النسيم",
+      "name_en": "Sham El-Nessim",
+      "type": "national",
+      "status": "confirmed",
+      "days": 1
+    },
+    {
+      "date": "2026-04-25",
+      "name_ar": "عيد تحرير سيناء",
+      "name_en": "Sinai Liberation Day",
+      "type": "national",
+      "status": "confirmed",
+      "days": 1
+    },
+    {
+      "date": "2026-05-07",
+      "name_ar": "عيد العمال",
+      "name_en": "Labour Day",
+      "type": "national",
+      "status": "confirmed",
+      "days": 1
+    },
+    {
+      "date": "2026-05-26",
+      "name_ar": "وقفة عيد الأضحى المبارك",
+      "name_en": "Arafat Day (Eid al-Adha eve)",
+      "type": "religious",
+      "status": "confirmed",
+      "lunar": true,
+      "days": 1
+    },
+    {
+      "date": "2026-05-27",
+      "name_ar": "عيد الأضحى المبارك",
+      "name_en": "Eid al-Adha",
+      "type": "religious",
+      "status": "confirmed",
+      "lunar": true,
+      "end_date": "2026-05-31",
+      "days": 5
+    },
+    {
+      "date": "2026-06-18",
+      "name_ar": "رأس السنة الهجرية",
+      "name_en": "Islamic New Year",
+      "type": "religious",
+      "status": "confirmed",
+      "lunar": true,
+      "days": 1
+    },
+    {
+      "date": "2026-07-02",
+      "name_ar": "ثورة ٣٠ يونيو",
+      "name_en": "June 30 Revolution",
+      "type": "national",
+      "status": "confirmed",
+      "days": 1
+    },
+    {
+      "date": "2026-07-23",
+      "name_ar": "ثورة ٢٣ يوليو",
+      "name_en": "23 July Revolution",
+      "type": "national",
+      "status": "confirmed",
+      "days": 1
+    },
+    {
+      "date": "2026-08-27",
+      "name_ar": "المولد النبوي الشريف",
+      "name_en": "Prophet's Birthday (Mawlid)",
+      "type": "religious",
+      "status": "confirmed",
+      "lunar": true,
+      "days": 1
+    },
+    {
+      "date": "2026-10-06",
+      "name_ar": "عيد القوات المسلحة",
+      "name_en": "Armed Forces Day",
+      "type": "national",
+      "status": "confirmed",
+      "days": 1
+    }
+  ]
+}

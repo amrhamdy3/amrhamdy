@@ -1,0 +1,75 @@
+{
+  "country": "EG",
+  "currency": "EGP",
+  "updated_at": "2026-12-11T12:00:00+02:00",
+  "effective_date": "2026-12-09",
+  "age_days": 3,
+  "source": {
+    "name": "لجنة التسعير التلقائي للمنتجات البترولية - قرارات منشورة في الجريدة الرسمية",
+    "name_en": "Automatic Fuel Pricing Committee - decisions published in the Official Gazette",
+    "official": true,
+    "gazette_decrees": [
+      "2595/2026",
+      "2597/2026",
+      "2598/2026",
+      "3945/2026",
+      "3946/2026"
+    ],
+    "url": "https://www.youm7.com/story/2026/12/10/%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D8%AF%D8%A9-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D8%AA%D9%86%D8%B4%D8%B1-%D9%82%D8%B1%D8%A7%D8%B1-%D9%84%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D9%84%D9%82%D8%A7%D8%A6%D9%89-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AA%D8%B1%D9%88%D9%84%D9%8A%D8%A9/7650164",
+    "corroborating_url": "https://www.almasryalyoum.com/news/details/4434928",
+    "verified_at": "2026-12-11"
+  },
+  "review": "quarterly - the committee meets at the end of each fiscal quarter",
+  "products": [
+    {
+      "id": "gasoline_95",
+      "name_ar": "بنزين ٩٥",
+      "name_en": "Gasoline 95",
+      "price": 26.5,
+      "unit": "EGP/litre"
+    },
+    {
+      "id": "gasoline_92",
+      "name_ar": "بنزين ٩٢",
+      "name_en": "Gasoline 92",
+      "price": 24.5,
+      "unit": "EGP/litre"
+    },
+    {
+      "id": "gasoline_80",
+      "name_ar": "بنزين ٨٠",
+      "name_en": "Gasoline 80",
+      "price": 22.75,
+      "unit": "EGP/litre"
+    },
+    {
+      "id": "diesel",
+      "name_ar": "السولار",
+      "name_en": "Diesel",
+      "price": 22.5,
+      "unit": "EGP/litre"
+    },
+    {
+      "id": "lpg_12_5kg",
+      "name_ar": "أسطوانة بوتاجاز ١٢.٥ كجم",
+      "name_en": "LPG cylinder 12.5 kg",
+      "price": 300,
+      "unit": "EGP/cylinder"
+    },
+    {
+      "id": "lpg_25kg",
+      "name_ar": "أسطوانة بوتاجاز ٢٥ كجم",
+      "name_en": "LPG cylinder 25 kg",
+      "price": 600,
+      "unit": "EGP/cylinder"
+    },
+    {
+      "id": "cng",
+      "name_ar": "غاز تموين السيارات",
+      "name_en": "Compressed natural gas (CNG)",
+      "price": 15.5,
+      "unit": "EGP/m3"
+    }
+  ],
+  "note": "Curated snapshot of the committee's published decision. There is no machine-readable official feed, so the numbers are updated by hand when a new decision is gazetted; age_days tells you how old they are."
+}
