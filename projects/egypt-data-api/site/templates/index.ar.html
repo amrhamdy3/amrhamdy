@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egypt Data API: العطلات الرسمية وأسعار البنك المركزي والوقود</title>
+<meta name="description" content="واجهة برمجية لبيانات مصر: العطلات الرسمية لسنة كاملة، أسعار البنك المركزي مع الذهب، وأسعار الوقود. كل رد فيه مصدره ووقت تحديثه، والاستدعاء بدون مفتاح.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://egypt-data-api.pages.dev/">
+<link rel="alternate" hreflang="ar" href="https://egypt-data-api.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://egypt-data-api.pages.dev/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Egypt Data API">
+<meta property="og:description" content="العطلات الرسمية، أسعار البنك المركزي مع الذهب، وأسعار الوقود في استدعاء واحد. كل رد فيه مصدره ووقت تحديثه.">
+<meta property="og:url" content="https://egypt-data-api.pages.dev/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 22 16 11.5 23.5 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="24.6" r="1.5" fill="currentColor"/></svg>
+      <span class="brand-name">Egypt Data API</span>
+    </a>
+    <nav class="nav">
+      <a href="#live">جرّب</a>
+      <a href="#endpoints">المسارات</a>
+      <a href="#sources">المصادر</a>
+      <a href="#limits">الحدود</a>
+      <a href="#start">ابدأ</a>
+    </nav>
+    <span class="status-pill" id="api-status"><span class="dot"></span><span id="api-status-text">بنتأكد</span></span>
+    <a class="lang-switch" href="/en/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">أربع مسارات · بيانات رسمية · على Cloudflare Workers</p>
+    <h1>بيانات مصر الرسمية<br><span class="ink-soft">في استدعاء واحد، ومعاها مصدرها.</span></h1>
+    <p class="lede">
+      العطلات الرسمية، أسعار البنك المركزي مع الذهب، وأسعار البنزين والسولار.
+      كل رد فيه <code>updated_at</code> و<code>source</code>، يعني الرقم جاي منين وآخر مرة اتحدّث إمتى،
+      من غير ما تسأل حد.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#live">جرّب المسارات دلوقتي</a>
+      <a class="btn btn-ghost" href="#start">إزاي تبدأ</a>
+    </div>
+    <ul class="hero-facts">
+      <li>مفيش مفتاح ولا تسجيل</li>
+      <li>CORS مفتوح للاستدعاء من المتصفح</li>
+      <li>كاش ٣٠ دقيقة على الأسعار</li>
+      <li>٢٠٢٦ مؤكدة · ٢٠٢٧ تقديرية</li>
+    </ul>
+  </section>
+
+  <section id="live" class="wrap section">
+    <div class="section-head">
+      <h2>الردود الحقيقية، مش صور</h2>
+      <p>التابات دي بتضرب الخدمة الشغالة دلوقتي من المتصفح. اللي بيظهر هو نفس الرد اللي هيوصلك، بنفس الأرقام وبنفس <code>updated_at</code>.</p>
+    </div>
+
+    <div class="live-panel">
+      <div class="live-tabs" id="live-tabs" role="tablist" aria-label="المسارات">
+        <button class="tab" type="button" role="tab" aria-selected="true" data-path="/health">/health</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-path="/holidays?year=2026">/holidays?year=2026</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-path="/rates">/rates</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-path="/fuel">/fuel</button>
+      </div>
+      <div class="live-meta">
+        <span class="state" id="live-state"><span class="dot"></span><span id="live-state-text"></span></span>
+        <span class="url" id="live-url">https://egypt-data-api.amr-hamdy-ah93.workers.dev/health</span>
+        <span id="live-time"></span>
+      </div>
+      <pre class="live-body" id="live-pre">بنجيب الرد من الخدمة…</pre>
+    </div>
+  </section>
+
+  <section id="endpoints" class="wrap section">
+    <div class="section-head">
+      <h2>المسارات</h2>
+      <p>كلها <code>GET</code> وبترجّع <code>JSON</code>. الأساس: <code>https://egypt-data-api.amr-hamdy-ah93.workers.dev</code></p>
+    </div>
+
+    <div class="ep-list">
+
+      <article class="ep-card" data-path="/health">
+        <div class="ep-head">
+          <span class="method">GET</span>
+          <h3 class="ep-route">/health</h3>
+          <span class="ep-state"><span class="dot"></span><span class="ep-state-text">مثال محفوظ</span></span>
+        </div>
+        <div class="ep-body">
+          <p>فحص سريع للخدمة: شغالة ولا لأ، الإصدار، قائمة المسارات، وملخص المصادر اللي كل مسار بيقرا منها. مش بيلف على أي مصدر خارجي، بيرد من الـ Worker نفسه.</p>
+          <p class="src"><span class="k">المصدر</span><span class="v"><span>مفيش مصدر خارجي، الرد من الـ Worker نفسه</span></span></p>
+          <p class="src"><span class="k">التحديث</span><span class="v"><span dir="ltr">generated_at</span><span>في كل رد</span></span></p>
+          <div class="cap"><span class="cap-note">مثال محفوظ · ١٢ ديسمبر ٢٠٢٦ · الرد كامل</span><a href="https://egypt-data-api.amr-hamdy-ah93.workers.dev/health" target="_blank" rel="noopener">افتحه مباشرة</a></div>
+          <pre class="json">{{EX_HEALTH}}</pre>
+        </div>
+      </article>
+
+      <article class="ep-card" data-path="/holidays?year=2026">
+        <div class="ep-head">
+          <span class="method">GET</span>
+          <h3 class="ep-route">/holidays?year=2026</h3>
+          <span class="ep-state"><span class="dot"></span><span class="ep-state-text">مثال محفوظ</span></span>
+        </div>
+        <div class="ep-body">
+          <p>العطلات الرسمية لسنة كاملة، ومعاها <code>count</code> وحالة كل عطلة. ولو ضفت <code>&amp;date=2026-05-27</code> الرد بيجاوب كمان: اليوم ده عطلة ولا شغل، وإيه العطلة اللي بعده وكام يوم بعيد.</p>
+          <p class="src"><span class="k">المصدر</span><span class="v"><a href="https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/" target="_blank" rel="noopener">رئاسة الجمهورية، العطلات الرسمية</a><span class="tag official">رسمي</span></span></p>
+          <p class="src"><span class="k">السنوات</span><span class="v"><span>٢٠٢٦ مؤكدة (١٣ عطلة) · ٢٠٢٧ تقديرية</span></span></p>
+          <p class="src"><span class="k">آخر تحديث</span><span class="v"><span dir="ltr">2026-12-11</span><span class="muted">من <span dir="ltr">source.verified_at</span></span></span></p>
+          <div class="cap"><span class="cap-note">مثال محفوظ · ١٢ ديسمبر ٢٠٢٦ · ٣ عطلات من ١٣</span><a href="https://egypt-data-api.amr-hamdy-ah93.workers.dev/holidays?year=2026" target="_blank" rel="noopener">افتحه مباشرة</a></div>
+          <pre class="json">{{EX_HOLIDAYS}}</pre>
+        </div>
+      </article>
+
+      <article class="ep-card" data-path="/rates">
+        <div class="ep-head">
+          <span class="method">GET</span>
+          <h3 class="ep-route">/rates</h3>
+          <span class="ep-state"><span class="dot"></span><span class="ep-state-text">مثال محفوظ</span></span>
+        </div>
+        <div class="ep-body">
+          <p>أسعار البنك المركزي شرا وبيع وتسع عملات: الدولار، اليورو، الاسترليني، الفرنك، الين، الريال، الدرهم، الدينار الكويتي، واليوان. ومعاها سعر الذهب بالجرام لعيار ٢٤ و٢٢ و٢١ و١٨. الكاش ٣٠ دقيقة في الـ edge، وهيدر <code>x-cache</code> بيقول hit ولا miss.</p>
+          <p class="src"><span class="k">المصدر</span><span class="v"><a href="https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates" target="_blank" rel="noopener">البنك المركزي المصري، أسعار الصرف</a><span class="tag official">رسمي</span><span class="muted">صفحة بتاريخ <span dir="ltr">10 Dec 2026</span></span></span></p>
+          <p class="src"><span class="k">الذهب</span><span class="v"><span>سبوت عالمي × متوسط البنك المركزي، بالجرام</span><span class="tag market">استرشادي</span></span></p>
+          <p class="src"><span class="k">آخر تحديث</span><span class="v"><span dir="ltr">updated_at</span><span>في كل رد، وصفحة المصدر في <span dir="ltr">source.page_updated</span></span></span></p>
+          <div class="cap"><span class="cap-note">مثال محفوظ · ١٢ ديسمبر ٢٠٢٦ · عملتين من ٩</span><a href="https://egypt-data-api.amr-hamdy-ah93.workers.dev/rates" target="_blank" rel="noopener">افتحه مباشرة</a></div>
+          <pre class="json">{{EX_RATES}}</pre>
+        </div>
+      </article>
+
+      <article class="ep-card" data-path="/fuel">
+        <div class="ep-head">
+          <span class="method">GET</span>
+          <h3 class="ep-route">/fuel</h3>
+          <span class="ep-state"><span class="dot"></span><span class="ep-state-text">مثال محفوظ</span></span>
+        </div>
+        <div class="ep-body">
+          <p>أسعار الوقود من قرار لجنة التسعير التلقائي: بنزين ٩٥ و٩٢ و٨٠، السولار، أنبوبة ١٢.٥ و٢٥ كجم، وغاز السيارات. ومعاها <code>effective_date</code> و<code>age_days</code> عشان تعرف الرقم عمره كام يوم بدل ما تثق فيه على طول.</p>
+          <p class="src"><span class="k">المصدر</span><span class="v"><a href="https://www.almasryalyoum.com/news/details/4434928" target="_blank" rel="noopener">الجريدة الرسمية، قرارات ٢٥٩٥ و٢٥٩٧ و٢٥٩٨ و٣٩٤٥ و٣٩٤٦ لسنة ٢٠٢٦</a><span class="tag official">رسمي</span></span></p>
+          <p class="src"><span class="k">آخر تحديث</span><span class="v"><span>ساري من <span dir="ltr">2026-12-09</span></span><span class="muted">مراجعة كل ٣ شهور</span></span></p>
+          <div class="cap"><span class="cap-note">مثال محفوظ · ١٢ ديسمبر ٢٠٢٦ · منتجين من ٧</span><a href="https://egypt-data-api.amr-hamdy-ah93.workers.dev/fuel" target="_blank" rel="noopener">افتحه مباشرة</a></div>
+          <pre class="json">{{EX_FUEL}}</pre>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="sources" class="wrap section">
+    <div class="section-head">
+      <h2>الأرقام جاية منين</h2>
+      <p>كل مصدر اتجرب قبل ما يتوصل، والنتيجة مسجّلة في <code>SOURCES.md</code> في الريبو. آخر تحقق: ١١ ديسمبر ٢٠٢٦.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>المصدر</th><th>بيغذي إيه</th><th>رسمي؟</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/" target="_blank" rel="noopener">رئاسة الجمهورية</a></td><td>عطلات ٢٠٢٦</td><td class="yes">أيوه</td></tr>
+          <tr><td><a href="https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates" target="_blank" rel="noopener">البنك المركزي المصري</a></td><td>أسعار الصرف</td><td class="yes">أيوه</td></tr>
+          <tr><td><a href="https://api.gold-api.com/price/XAU" target="_blank" rel="noopener">gold-api.com</a></td><td>سبوت الذهب العالمي، ومنه الجرام بالجنيه</td><td class="no">لأ، استرشادي</td></tr>
+          <tr><td><a href="https://open.er-api.com/v6/latest/USD" target="_blank" rel="noopener">open.er-api.com</a></td><td>أسعار السوق، بديل بس لو البنك المركزي وقع</td><td class="no">لأ، بديل</td></tr>
+          <tr><td>الجريدة الرسمية<br><span class="muted">قرارات ٢٥٩٥ · ٢٥٩٧ · ٢٥٩٨ · ٣٩٤٥ · ٣٩٤٦ / ٢٠٢٦</span></td><td>أسعار الوقود</td><td class="yes">أيوه</td></tr>
+          <tr><td><a href="https://aladhan.com/" target="_blank" rel="noopener">api.aladhan.com</a></td><td>تحويل هجري لمواضع عطلات ٢٠٢٧ التقديرية</td><td class="no">لأ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="drops">
+      مصادر اتجربت واترفضت: <span dir="ltr">date.nager.at</span> لأن بيانات مصر عنده غلط (ناقص عيد الفطر، ومولد النبي في يوم مختلف عن المعلن)،
+      و<span dir="ltr">data-asg.goldprice.org</span> لأنه بيرد بأسعار عمرها ١٠ أيام وهو بيعرضها كأنها لايف،
+      و<span dir="ltr">api.frankfurter.dev</span> لأنه مفيهوش الجنيه المصري أصلاً.
+    </p>
+  </section>
+
+  <section id="limits" class="wrap section">
+    <div class="section-head">
+      <h2>الحدود، واللي بيحصل لما مصدر يقع</h2>
+      <p>لكل رقم حد، والحد مكتوب هنا مش مخفي في الرد.</p>
+    </div>
+    <div class="notes">
+      <div class="note-card">
+        <h3>لو صفحة البنك المركزي وقعت</h3>
+        <p>الخدمة بترجع أسعار السوق من <span dir="ltr">open.er-api.com</span>، بتحط <code>official: false</code>، وتكتب السبب في <code>warnings</code>. مش بترجع 500 عشان مصدر خارجي واقع. و<b>buy/sell</b> بتفضل فاضية، لأن المصدر السوقي مفيهوش شرا وبيع، وفاضي أصدق من رقم متخمّن.</p>
+      </div>
+      <div class="note-card">
+        <h3>الذهب محسوب، مش مقتبس</h3>
+        <p>سبوت عالمي × متوسط البنك المركزي، بالجرام. ده مش سعر سوق الصاغة في القاهرة، ومفيهوش مصنعية. لو مفيش سعر دولار سليم، الذهب بيتشال خالص بدل ما يتخمّن.</p>
+      </div>
+      <div class="note-card">
+        <h3>البنك المركزي بينشر أيام الشغل</h3>
+        <p>يوم الجمعة أو في عطلة رسمية، <code>page_updated</code> بيبقى آخر يوم شغل. ده سلوك البنك نفسه، مش تأخير في الخدمة.</p>
+      </div>
+      <div class="note-card">
+        <h3>الوقود صورة يدوية</h3>
+        <p>مفيش مصدر آلي رسمي لأسعار الوقود في مصر. الرقم بيتحدّث بإيد لما القرار يتنشر في الجريدة، و<code>age_days</code> بيقول لك عمره كام يوم.</p>
+      </div>
+      <div class="note-card">
+        <h3>العطلات ٢٠٢٦ و٢٠٢٧ بس</h3>
+        <p>٢٠٢٧ لسه متعلنتش: التواريخ الثابتة <code>status: "fixed"</code>، والقمرية <code>status: "estimated"</code> مع طريقة الحساب في <code>source.method</code>. سنة مش موجودة بترجع <code>404</code> ومعاها <code>available_years</code>، مش لستة فاضية.</p>
+      </div>
+      <div class="note-card">
+        <h3>مفيش rate limiting جوه الخدمة</h3>
+        <p>السقف الحقيقي هو خطة Cloudflare المجانية: ١٠٠ ألف استدعاء في اليوم. لو محتاج أكتر من كده، ده كلام تاني.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="wrap section">
+    <div class="section-head">
+      <h2>ابدأ الاستخدام</h2>
+      <p>مفيش مفتاح ولا تسجيل. نادى المسار وبس:</p>
+    </div>
+    <div class="start-card">
+      <pre class="code">curl -sS "https://egypt-data-api.amr-hamdy-ah93.workers.dev/rates"</pre>
+      <pre class="code">const res = await fetch("https://egypt-data-api.amr-hamdy-ah93.workers.dev/holidays?year=2026&amp;date=2026-05-27");
+const { query } = await res.json();
+
+query.is_holiday;        // true
+query.next_holiday.date; // "2026-05-27"</pre>
+      <div class="links">
+        <a href="https://github.com/amrhamdy3/amrhamdy/tree/main/projects/egypt-data-api" target="_blank" rel="noopener">الكود و README</a>
+        <a href="https://github.com/amrhamdy3/amrhamdy/blob/main/projects/egypt-data-api/docs/runbook-ar.md" target="_blank" rel="noopener">دليل التشغيل بالعربي</a>
+        <a href="https://github.com/amrhamdy3/amrhamdy/blob/main/projects/egypt-data-api/SOURCES.md" target="_blank" rel="noopener">سجل التحقق من المصادر</a>
+      </div>
+      <p class="fineprint">
+        الخدمة على Cloudflare Workers، ملف واحد بدون مكتبات ولا خطوة بناء. الردود JSON و CORS مفتوح، فتنفع من المتصفح على طول.
+        الاستدعاء المباشر من الـ Worker مفتوح من غير مفتاح دلوقتي.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Egypt Data API، نسخة ١.٠</p>
+    <p class="muted">الأرقام من مصادرها المعلنة، وفي كل رد المصدر ووقت التحديث. <a href="/en/" hreflang="en" lang="en">English</a></p>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
