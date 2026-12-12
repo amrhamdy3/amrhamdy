@@ -26,6 +26,19 @@ npx wrangler deploy    # free plan is enough; then: node smoke.mjs <worker-url>
 `wrangler.toml` needs nothing added: no KV, no D1, no secret. The deployed URL
 looks like `https://egypt-data-api.<your-subdomain>.workers.dev`.
 
+## Landing page
+
+A public page for the API lives at <https://egypt-data-api.pages.dev/>, with the
+English version at `/en/`. It is its own Cloudflare Pages project (`egypt-data-api`,
+direct upload, no Git connection), and the four example responses on it are
+fetched live from the worker when the page loads.
+
+Source, layout and rebuild steps: [`site/`](site/). To rebuild:
+
+```bash
+cd site && node build.mjs   # writes site/dist, then upload that to the Pages project
+```
+
 ## Routes
 
 ### `GET /holidays?year=2026[&date=2026-05-27]`
@@ -178,5 +191,6 @@ fixtures/               trimmed copy of the CBE page used by the tests
 examples/live-responses.json   real responses captured 2026-12-11
 fluxa-listing.json      publish body for the FluxA router
 docs/runbook-ar.md      Arabic runbook: deploy, publish, refresh
+site/                   landing page: templates, captured responses, build, dist
 SOURCES.md              source verification log
 ```
